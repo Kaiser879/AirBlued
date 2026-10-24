@@ -1,0 +1,17 @@
+[package]
+name = "airblued"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "An nmtui-style Bluetooth TUI"
+license = "MIT"
+
+[dependencies]
+bluer = { version = "0.17.4", features = ["bluetoothd"] }
+color-eyre = "0.6"
+crossterm = { version = "0.29", features = ["event-stream"] }
+futures = "0.3"
+ratatui = "0.30.2"
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
