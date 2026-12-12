@@ -1,34 +1,26 @@
-# airblued
+# AirBlued
 
 An `nmtui`-style Bluetooth TUI for Linux, built on [ratatui](https://ratatui.rs)
 and [bluer](https://github.com/bluez/bluer). It talks to the running
 `bluetoothd` over the system D-Bus — no fork/exec of `bluetoothctl`.
 
-## Status
+## Features
 
-Milestones 1–3 of the plan are implemented:
+- View the default adapter and known devices with live updates.
+- Scan for nearby devices, sorted by signal strength; restart a scan with `F5`.
+- Connect and disconnect devices.
+- Trust or untrust, rename, and remove devices; removal asks for confirmation.
+- Use keyboard navigation throughout the terminal interface.
 
-- [x] Scaffold: terminal RAII guard, panic hook, `Dialog` + `Menu` widgets,
-      main menu stub
-- [x] Read-only: connects to `bluetoothd`, enumerates the default adapter and
-      known devices, renders them live in **Manage Devices**, `q` quits
-- [x] Live scan: **Scan for New Devices** streams results via
-      `discover_devices_with_changes()`, sorted by RSSI, with `F5` rescan
-- [x] Device actions: connect/disconnect, trust/untrust, rename, remove with a
-      Yes/No confirmation dialog
-- [ ] Pairing agent prompts
-- [ ] Adapter settings form
-- [ ] Polish (filter, toasts, nmtui colors)
-- [ ] Stretch (GATT browser, passive monitor)
-
-The full design lives in `~/.opencode/plan/airblued-plan.md`.
+Pairing-agent prompts and the adapter settings form are not implemented.
+Devices that require interactive pairing need to be paired outside AirBlued.
 
 ## Requirements
 
 - Linux with BlueZ (`bluetoothd`) running and at least one adapter
 - Rust 1.88+
-- Permission to use the system D-Bus (polkit may prompt for privileged
-  operations in later milestones)
+- Permission to access BlueZ through the system D-Bus; authorization depends
+  on the host's BlueZ and polkit configuration
 
 ## Build and run
 
