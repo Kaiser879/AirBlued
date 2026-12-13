@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme-banner.gif" alt="AirBlued: scanning Bluetooth devices, connecting to a pair of headphones and trusting them, from the terminal" width="960">
+</p>
+
 # AirBlued
 
 An `nmtui`-style Bluetooth TUI for Linux, built on [ratatui](https://ratatui.rs)
